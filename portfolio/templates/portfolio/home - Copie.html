@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - D. Chrish Mazeri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-1: #0b0f2b;
+            --bg-2: #1b2060;
+            --bg-3: #0f1438;
+            --accent: #79b8ff;
+            --accent-2: #5aa6ff;
+            --text: #eef2ff;
+            --muted: #b6c2e2;
+            --card-bg: #111536; /* Darker blue card background */
+            --stroke: rgba(255, 255, 255, 0.12);
+            --item-hover: #1c234b;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+            --profile-border: #3b82f6; /* Blue border for profile card */
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--text);
+            font-family: "Space Grotesk", sans-serif;
+            background: radial-gradient(600px 600px at 5% 30%, #2a2f85 0%, transparent 60%),
+                        radial-gradient(520px 520px at 95% 70%, #1f3b8f 0%, transparent 55%),
+                        linear-gradient(160deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3) 100%);
+            min-height: 100vh;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+        /* --- Navbar Updates --- */
+        .nav {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.85); /* Blacker and transparent */
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: min(1100px, 92vw);
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            font-size: 1.2rem;
+            font-family: "DM Serif Display", serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 0.95rem;
+            color: #d9e1f8;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover { color: var(--accent); transition: 0.3s; }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 140px 0 90px; /* Added top padding because nav is fixed */
+            text-align: center;
+            position: relative;
+        }
+
+        /* ... existing hero styles ... */
+        .eyebrow { text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.75rem; color: var(--muted); }
+        .hero-title { font-family: "DM Serif Display", serif; font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 16px 0 8px; }
+        .hero-sub { font-size: 1.2rem; color: var(--accent); font-weight: 600; }
+        .hero-desc { color: var(--muted); line-height: 1.7; margin: 18px 0 24px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        .cta-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
+        .btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; border: 1px solid var(--stroke); background: rgba(255, 255, 255, 0.05); transition: 0.3s; }
+        .btn:hover { background: var(--item-hover); transform: translateY(-2px); }
+        .btn.primary { background: var(--accent); color: #0b1120; border: none; }
+        .btn.primary:hover { background: var(--accent-2); box-shadow: 0 4px 12px rgba(121, 184, 255, 0.3); }
+
+        .circle-left, .circle-right { position: absolute; border-radius: 50%; background: rgba(96, 120, 255, 0.12); z-index: -1; pointer-events: none; }
+        .circle-left { width: 420px; height: 420px; left: -160px; top: 40px; }
+        .circle-right { width: 320px; height: 320px; right: -120px; bottom: 40px; }
+
+        section { padding: 60px 0; position: relative; z-index: 1; scroll-margin-top: 80px; }
+        .section-title { font-size: 2rem; margin-bottom: 30px; font-family: "DM Serif Display", serif; }
+
+        /* --- About Me Grid Revamp --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr; /* Text wider, Profile narrower */
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Common Card Style */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--stroke);
+            box-shadow: var(--shadow);
+        }
+
+        /* Left Card: Text */
+        .about-text h3 { margin-top: 0; color: var(--accent); font-family: "DM Serif Display", serif; font-size: 1.5rem; }
+        .about-text p { line-height: 1.8; color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
+        .about-details { margin-top: 20px; border-top: 1px solid var(--stroke); padding-top: 20px; }
+        .detail-row { display: flex; gap: 10px; margin-bottom: 8px; color: var(--text); }
+        .detail-label { color: var(--accent); font-weight: 600; min-width: 80px; }
+
+        /* Right Card: Profile (Friend's Style) */
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 2px solid var(--profile-border); /* Blue border highlight */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-img-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--bg-1);
+            margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .profile-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name { font-size: 1.5rem; font-weight: 700; margin: 10px 0 5px; color: #fff; }
+        .profile-title { color: var(--accent); font-size: 0.95rem; margin-bottom: 20px; }
+        
+        .profile-socials { display: flex; gap: 15px; justify-content: center; }
+        .social-link { 
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; background: rgba(255,255,255,0.1); color: var(--text); font-size: 1.2rem; transition: 0.3s;
+        }
+        .social-link:hover { background: var(--accent); color: var(--bg-1); }
+
+        /* --- Projects & Skills Grid --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        
+        .card {
+            background: var(--card-bg); /* Updated card color */
+            border: 1px solid var(--stroke);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+        .project-title { font-size: 1.25rem; margin: 0 0 10px; color: #fff; }
+        .project-tech { color: var(--muted); font-size: 0.9rem; margin: 12px 0; padding: 8px; background: rgba(255,255,255,0.03); border-radius: 6px; }
+
+        .footer { padding: 40px 0 60px; color: var(--muted); text-align: center; border-top: 1px solid var(--stroke); margin-top: 40px; }
+
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-container { padding: 0 20px; }
+            .hero-title { font-size: 2.5rem; }
+        }
+
+        /* Le "Grand Ensemble" : Conteneur global pour une section */
+        .section-panel {
+            background-color: #050816; /* Fond très sombre (presque noir) comme la photo */
+            border-radius: 30px;       /* Gros arrondis pour le bloc principal */
+            padding: 40px;             /* Espace intérieur confortable */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 50px;       /* Espace entre les grandes sections */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3); /* Ombre portée pour détacher du fond */
+        }
+
+        /* Petit ajustement pour le titre à l'intérieur du panneau */
+        .section-panel .section-title {
+            margin-top: 0;
+            padding-left: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav OUTSIDE container for full width -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">M.D.C</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section id="home" class="hero home">
+            <div class="circle-left"></div>
+            <div class="circle-right"></div>
+            <div class="eyebrow">Data Scientist & Analyst</div>
+            <h1 class="hero-title">HI! I'm Chrish</h1>
+            <div class="hero-sub">Junior Data Scientist & Data Analyst</div>
+            <p class="hero-desc">
+                Specialized in building interactive dashboards and predictive models
+                to help businesses understand their data and make confident decisions.
+            </p>
+            <div class="cta-row">
+                <a class="btn primary" href="#projects">View Projects</a>
+                <a class="btn" href="https://github.com/chrishmazeri" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a class="btn" href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+        </section>
+
+        <!-- New About Me Section -->
+        <section id="about">
+            <h2 class="section-title">Who am I?</h2>
+            <div class="about-grid">
+                
+                <!-- Left Card: Bio Text -->
+                <div class="content-card about-text">
+                    <p>
+                        I am a data analyst and scientist, combining advanced Python and SQL skills
+                        with an analytical mindset to turn messy data into clear dashboards and reliable predictive models.
+                    </p>
+                    <p>
+                        My expertise goes beyond simple reporting, leveraging machine learning and time series analysis to anticipate trends,
+                        with a goal to provide you a precise vision of your business, enabling you to make data-driven decisions with confidence.
+                    </p>
+                    
+                    <div class="about-details">
+                        <div class="detail-row"><span class="detail-label">Education:</span> MSc in Data Science</div>
+                    </div>
+                    <div class="hero-meta" style="margin-bottom: 20px;">
+                <span><i class="fas fa-map-marker-alt"></i> Rome & L'Aquila, Italy</span>
+            </div>
+                </div>
+
+                <!-- Right Card: Profile (The "Friend's Design") -->
+                <div class="content-card profile-card">
+                    <div class="profile-img-container"  style="width: 200px; height: 200px;">
+                        <!-- Ensure this image is square for best results! -->
+                        <img src="{% static 'portfolio/images/profile.jpeg' %}" alt="Profile photo">
+                    </div>
+                    <div class="profile-name">D. Chrish Mazeri</div>
+                    <div class="profile-title">Data Scientist & Analyst</div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section id="skills">
+            <!-- Début du Grand Ensemble (Cadre noir) -->
+            <div class="section-panel">
+                <h2 class="section-title"><i class="fas fa-layer-group" style="font-size: 0.8em; color: var(--accent);"></i> Technical Stack & Expertise</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="project-title">Exploration & Viz</div>
+                        <p style="color:var(--muted)">Tableau, Power BI, Advanced Excel (Power Query).</p>
+                    </div>
+                    <div class="card">
+                        <div class="project-title">Data Science</div>
+                        <p style="color:var(--muted)">Machine Learning (Scikit-Learn), Statistical Learning, Forecasting (S/ARIMA).</p>
+                    </div>
+                    <div class="card">
+                        <div class="project-title">Programming</div>
+                        <p style="color:var(--muted)">Python (Pandas, Numpy), SQL (Query Optimization).</p>
+                    </div>
+                    <div class="card">
+                        <div class="project-title">Infrastructure</div>
+                        <p style="color:var(--muted)">Web Scraping, Pipeline Automation, Cloud (AWS/Azure).</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Fin du Grand Ensemble -->
+        </section>
+        
+        <section id="projects">
+            <!-- Début du Grand Ensemble (Cadre noir) -->
+            <div class="section-panel">
+                <h2 class="section-title"><i class="fas fa-project-diagram" style="font-size: 0.8em; color: var(--accent);"></i> Projects</h2>
+                <div class="grid">
+                    {% for project in projects %}
+                        <!-- Les Sous-Ensembles (Vos cartes projets existantes) -->
+                        <div class="project-card" style="background: linear-gradient(135deg, #1e255e, #131846); border: 1px solid #3b82f6;">
+                            <div>
+                                <h3 class="project-title">{{ project.title }}</h3>
+                                <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 16px;">
+                                    {{ project.description }}
+                                </p>
+                                <div style="margin-bottom: 20px;">
+                                    <span class="tech-tag">{{ project.technology }}</span>
+                                </div>
+                            </div>
+                            {% if project.url %}
+                                <div style="margin-top: auto;">
+                                    <a class="btn primary" href="{{ project.url }}" target="_blank" style="width: 100%; display: block; text-align: center;">View Project</a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+                        <p>No projects found.</p>
+                    {% endfor %}
+                </div>
+            </div>
+            <!-- Fin du Grand Ensemble -->
+        </section>
+
+        <section id="contact" style="text-align: center; padding-bottom: 20px;">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h2 class="section-title" style="margin-bottom: 10px;">Let's Connect</h2>
+                <p style="color: var(--muted); margin-bottom: 20px;">I'm currently open to junior opportunities and internships.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+                    <a class="btn" href="tel:+393292757092" style="width: 100%; max-width: 300px;">
+                        <i class="fas fa-phone"></i> +39 3292757092
+                    </a>
+                    <a class="btn" href="mailto:chrishmazeri@email.com" style="width: 100%; max-width: 300px;">
+                        <i class="fas fa-envelope"></i> chrishmazeri@email.com
+                    </a>
+                    <a class="btn" href="https://www.linkedin.com" target="_blank" style="width: 100%; max-width: 300px;">
+                        <i class="fab fa-linkedin"></i> LinkedIn Profile
+                    </a>
+                    <a class="btn" href="https://github.com/chrishmazeri" target="_blank" style="width: 100%; max-width: 300px;">
+                        <i class="fab fa-github"></i> GitHub Profile
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="footer">2026 - Portfolio - Designed by Chrish</div>
+</body>
+</html>
